@@ -15,6 +15,8 @@ const BIN_DIR = path.join(__dirname, 'bin');
 const YT_DLP_FILENAME = process.platform === 'win32' ? 'yt-dlp.exe' : 'yt-dlp';
 const YT_DLP_PATH = path.join(BIN_DIR, YT_DLP_FILENAME);
 const DOWNLOADS_DIR = path.join(__dirname, 'downloads');
+const COOKIES_PATH = process.env.COOKIES_PATH || '/etc/secrets/cookies.txt';
+const PROXY_URL = process.env.PROXY_URL || '';
 
 fs.mkdirSync(BIN_DIR, { recursive: true });
 fs.mkdirSync(DOWNLOADS_DIR, { recursive: true });
@@ -185,6 +187,12 @@ async function processJob(jobId) {
 
     if (job.platform === 'youtube') {
       args.push('--extractor-args', 'youtube:player_client=android_vr,web');
+    }
+    if (COOKIES_PATH && fs.existsSync(COOKIES_PATH)) {
+      args.push('--cookies', COOKIES_PATH);
+    }
+    if (PROXY_URL) {
+      args.push('--proxy', PROXY_URL);
     }
 
     if (job.format === 'mp3') {
