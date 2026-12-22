@@ -41,6 +41,9 @@ async function getYtDlp() {
       if (!fs.existsSync(YT_DLP_PATH)) {
         console.log('Downloading standalone yt-dlp binary...');
         await YTDlpWrap.downloadFromGithub(YT_DLP_PATH);
+        if (process.platform !== 'win32') {
+          fs.chmodSync(YT_DLP_PATH, 0o755);
+        }
         console.log('yt-dlp binary ready at', YT_DLP_PATH);
       }
       ytDlpInstance = new YTDlpWrap(YT_DLP_PATH);
@@ -180,6 +183,10 @@ async function processJob(jobId) {
       outputTemplate
     ];
 
+    if (job.platform === 'youtube') {
+      args.push('--extractor-args', 'youtube:player_client=android_vr,web');
+    }
+
     if (job.format === 'mp3') {
       args.push(
         '-f',
@@ -267,7 +274,8 @@ async function processJob(jobId) {
 
       emitter.on('error', (err) => {
         if (job.cancelled) return reject(new Error('CANCELLED'));
-        reject(new Error(stderrText || err.message || 'Conversion failed'));
+        const detail = [stderrText, err && err.message].filter(Boolean).join('\n');
+        reject(new Error(detail || 'Conversion failed'));
       });
 
       emitter.on('close', (code) => {
@@ -275,7 +283,7 @@ async function processJob(jobId) {
         if (job.cancelled) return reject(new Error('CANCELLED'));
         tryLoadInfoJson();
         if (code === 0) resolve();
-        else reject(new Error(stderrText || `Converter exited with code ${code}`));
+        else reject(new Error(stderrText.trim() || `Converter exited with code ${code}`));
       });
 
       if (emitter.ytDlpProcess && emitter.ytDlpProcess.stderr) {
@@ -322,16 +330,24 @@ async function processJob(jobId) {
 
 function friendlyErrorMessage(rawMessage = '', platform) {
   const msg = rawMessage.toLowerCase();
+  if (msg.includes('confirm you') && msg.includes('bot')) {
+    return 'YouTube blocked this cloud server IP (bot check). Try another video or run ClipSnap locally.';
+  }
   if (msg.includes('private') || msg.includes('login required') || msg.includes('cookies')) {
     return `This ${platform === 'instagram' ? 'Instagram' : 'YouTube'} post is private or requires login, so it cannot be fetched publicly.`;
   }
   if (msg.includes('unavailable') || msg.includes('not available') || msg.includes('404')) {
-    return 'This media is unavailable or has been removed.';
+    return 'This video or post is unavailable, deleted, or region-locked.';
   }
   if (msg.includes('unsupported url')) {
     return 'Unsupported URL format. Please paste a direct link to a video, Reel, or Short.';
   }
-  return rawMessage.split('\n')[0].slice(0, 220) || 'Something went wrong while converting this link.';
+  const lines = rawMessage
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean);
+  const errLine = lines.find((l) => l.startsWith('ERROR:')) || lines[lines.length - 1] || '';
+  return errLine.replace(/^ERROR:\s*(\[[^\]]+\]\s*)?/, '').slice(0, 220) || 'Something went wrong while converting this link.';
 }
 
 app.get('/api/health', (req, res) => {
