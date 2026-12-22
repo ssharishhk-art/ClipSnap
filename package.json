@@ -1,0 +1,16 @@
+{
+  "name": "clipsnap",
+  "version": "1.0.0",
+  "description": "ClipSnap — YouTube & Instagram to MP3 / MP4 converter with live preview",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "ffmpeg-static": "^5.2.0",
+    "yt-dlp-wrap": "^2.3.12"
+  }
+}

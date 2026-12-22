@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClipSnap — YouTube &amp; Instagram to MP3 / MP4</title>
+  <meta name="description" content="ClipSnap converts YouTube videos, Shorts, and Instagram Reels to MP3 or MP4 with live preview and direct device download." />
+  <meta name="theme-color" content="#FFD600" />
+  <meta property="og:title" content="ClipSnap — YouTube &amp; Instagram to MP3 / MP4" />
+  <meta property="og:description" content="Pick YouTube or Instagram, choose MP3 or MP4, preview live, and save straight to your device." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg-accent bg-accent-1" aria-hidden="true"></div>
+  <div class="bg-accent bg-accent-2" aria-hidden="true"></div>
+
+  <main class="shell">
+    <!-- Clean Header -->
+    <header class="top-header">
+      <div class="brand-mark">CLIPSNAP</div>
+      <h1 class="main-title">
+        <span>SAVE</span>
+        <span class="pill-yt">YOUTUBE</span>
+        <span>&amp;</span>
+        <span class="pill-ig">INSTAGRAM</span>
+      </h1>
+    </header>
+
+    <!-- Step Progress Bar -->
+    <nav class="stepper" aria-label="Conversion steps">
+      <button type="button" class="step-tab is-active" data-step="1">
+        <span class="tab-num">1</span>
+        <span class="tab-label">Platform</span>
+      </button>
+      <span class="step-line"></span>
+      <button type="button" class="step-tab" data-step="2" disabled>
+        <span class="tab-num">2</span>
+        <span class="tab-label">Format</span>
+      </button>
+      <span class="step-line"></span>
+      <button type="button" class="step-tab" data-step="3" disabled>
+        <span class="tab-num">3</span>
+        <span class="tab-label">Link</span>
+      </button>
+      <span class="step-line"></span>
+      <button type="button" class="step-tab" data-step="4" disabled>
+        <span class="tab-num">4</span>
+        <span class="tab-label">Save</span>
+      </button>
+    </nav>
+
+    <!-- Wizard Stage -->
+    <section class="wizard-card" aria-live="polite">
+      <!-- Selection Summary Chips (shown from Step 2+) -->
+      <div id="summary-bar" class="summary-bar hidden">
+        <button type="button" id="chip-platform" class="summary-chip hidden"></button>
+        <button type="button" id="chip-format" class="summary-chip hidden"></button>
+      </div>
+
+      <!-- STEP 1: YouTube or Instagram -->
+      <div class="wizard-step is-active" id="view-step-1">
+        <h2 class="step-question">Where is your link from?</h2>
+        <div class="big-grid">
+          <button type="button" class="big-card platform-btn" data-platform="youtube">
+            <!-- Original YouTube Logo -->
+            <span class="brand-logo logo-yt" aria-hidden="true">
+              <svg viewBox="0 0 28 20" fill="none">
+                <path d="M27.4 3.1a3.5 3.5 0 0 0-2.5-2.5C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9Z" fill="#FF0000"/>
+                <path d="M11.2 14.3 18.5 10l-7.3-4.3v8.6Z" fill="#FFFFFF"/>
+              </svg>
+            </span>
+            <span class="card-label">YouTube</span>
+            <span class="card-sub">Videos &amp; Shorts</span>
+          </button>
+
+          <button type="button" class="big-card platform-btn" data-platform="instagram">
+            <!-- Original Instagram Logo -->
+            <span class="brand-logo logo-ig" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <defs>
+                  <linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#FD5949"/>
+                    <stop offset="50%" stop-color="#D6249F"/>
+                    <stop offset="100%" stop-color="#285AEB"/>
+                  </linearGradient>
+                </defs>
+                <rect x="0" y="0" width="24" height="24" rx="6" fill="url(#igGrad)"/>
+                <rect x="4.5" y="4.5" width="15" height="15" rx="4.2" stroke="#FFFFFF" stroke-width="1.8"/>
+                <circle cx="12" cy="12" r="3.6" stroke="#FFFFFF" stroke-width="1.8"/>
+                <circle cx="16.8" cy="7.2" r="1.1" fill="#FFFFFF"/>
+              </svg>
+            </span>
+            <span class="card-label">Instagram</span>
+            <span class="card-sub">Reels &amp; Posts</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2: MP3 or MP4 -->
+      <div class="wizard-step" id="view-step-2">
+        <h2 class="step-question">Pick your format</h2>
+        <div class="big-grid">
+          <button type="button" class="big-card format-btn format-mp3" data-format="mp3">
+            <span class="format-badge badge-mp3">MP3</span>
+            <span class="card-label">Audio</span>
+            <span class="card-sub">Music &amp; Sound</span>
+          </button>
+
+          <button type="button" class="big-card format-btn format-mp4" data-format="mp4">
+            <span class="format-badge badge-mp4">MP4</span>
+            <span class="card-label">Video</span>
+            <span class="card-sub">Full HD + Sound</span>
+          </button>
+        </div>
+        <div class="step-nav-row">
+          <button type="button" class="back-btn" data-back="1">← Back</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Paste Link & Convert -->
+      <div class="wizard-step" id="view-step-3">
+        <h2 class="step-question">Paste your link</h2>
+
+        <form id="convert-form" class="link-form" novalidate>
+          <div class="input-box">
+            <input
+              type="url"
+              id="url-input"
+              class="url-input"
+              placeholder="Paste link here..."
+              autocomplete="off"
+              spellcheck="false"
+              required
+            />
+            <button type="button" id="paste-btn" class="mini-btn">Paste</button>
+            <button type="button" id="clear-btn" class="mini-btn hidden" aria-label="Clear">✕</button>
+          </div>
+
+          <button type="submit" id="convert-btn" class="convert-cta">
+            <span class="cta-sheen"></span>
+            <span class="btn-label">Convert Now</span>
+          </button>
+        </form>
+
+        <div id="error-box" class="error-box hidden" role="alert">
+          <span id="error-text"></span>
+        </div>
+
+        <div id="progress-panel" class="progress-panel hidden" aria-live="polite">
+          <div class="progress-top">
+            <span id="progress-stage">Converting...</span>
+            <div class="progress-right">
+              <span id="progress-pct" class="mono">0%</span>
+              <button type="button" id="cancel-btn" class="cancel-btn">Cancel</button>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="step-nav-row">
+          <button type="button" class="back-btn" data-back="2">← Back</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: Preview or Download -->
+      <div class="wizard-step" id="view-step-4">
+        <div class="ready-head">
+          <span class="ready-badge">READY</span>
+          <span class="mono ready-meta" id="result-meta-line">MP3 • 0 MB</span>
+        </div>
+
+        <div class="media-summary">
+          <div class="thumb-box">
+            <img id="result-thumb" src="" alt="Thumbnail" />
+            <span class="duration-tag" id="result-duration">0:00</span>
+          </div>
+          <div class="media-text">
+            <h2 class="media-title" id="result-title">Media Title</h2>
+            <p class="media-uploader" id="result-uploader">Creator</p>
+          </div>
+        </div>
+
+        <div class="final-actions">
+          <button type="button" id="preview-toggle-btn" class="action-btn btn-preview">
+            <span id="preview-btn-text">Preview</span>
+          </button>
+
+          <a id="download-btn" href="#" download class="action-btn btn-download">
+            <span>Download to Device</span>
+          </a>
+        </div>
+
+        <!-- Inline Preview Drawer -->
+        <div id="preview-drawer" class="preview-drawer hidden">
+          <div id="audio-preview-box" class="audio-box hidden">
+            <div class="eq-bars" id="audio-visualizer" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <audio id="audio-player" controls preload="metadata"></audio>
+          </div>
+
+          <div id="video-preview-box" class="video-box hidden">
+            <video id="video-player" controls playsinline preload="metadata"></video>
+          </div>
+        </div>
+
+        <div class="step-nav-row">
+          <button type="button" id="start-over-btn" class="back-btn">Convert Another Link</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
